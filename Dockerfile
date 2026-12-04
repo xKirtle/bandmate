@@ -6,7 +6,7 @@
 # or downloaded for the same Debian as the runtime image, so the glibc they
 # link against is there. Their versions are also recorded in programs.json,
 # for the About page, and their licenses ship beside it.
-ARG YT_DLP_VERSION=2026.10.26
+ARG YT_DLP_VERSION=2026.11.23
 ARG FFMPEG_VERSION=9.0.2
 ARG QUICKJS_VERSION=2026-06-04
 
@@ -60,8 +60,8 @@ WORKDIR /src
 FROM fetch AS yt-dlp
 ARG TARGETARCH
 ARG YT_DLP_VERSION
-ARG YT_DLP_SHA256_AMD64=767ba9dce7052aa196f8b12652f433d76de128ba168966fa84b6394d5e6c6795
-ARG YT_DLP_SHA256_ARM64=e87e9533e89fe5889abaa21f5114dfe7756d6aa6219b83551add04d48b18e483
+ARG YT_DLP_SHA256_AMD64=249ddb058234276bc449b9cd9492aad9f133bda5923c61a9e39983ae114ef17d
+ARG YT_DLP_SHA256_ARM64=fb847a2e4a9ddc8cf5fcfb4bb7f42ba8969ecf72068def0278074f9d300bd13c
 RUN case "$TARGETARCH" in \
       amd64) asset=yt-dlp_linux sum=$YT_DLP_SHA256_AMD64 ;; \
       arm64) asset=yt-dlp_linux_aarch64 sum=$YT_DLP_SHA256_ARM64 ;; \
